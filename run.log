@@ -1,0 +1,41 @@
+146,526 interactions | 4,000 users | 6,000 items | density 0.6105%
+train 142,526 | test users 4,000 (chronological leave-one-out)
+
+Training two-tower retriever (sampled softmax, in-batch negatives)
+  epoch  1  loss 5.5442  (uniform=5.5452)  lr 0.0100
+  epoch  2  loss 5.4352  (uniform=5.5452)  lr 0.0092
+  epoch  4  loss 5.2152  (uniform=5.5452)  lr 0.0078
+  epoch  6  loss 5.0365  (uniform=5.5452)  lr 0.0066
+  epoch  8  loss 4.8991  (uniform=5.5452)  lr 0.0056
+  epoch 10  loss 4.7994  (uniform=5.5452)  lr 0.0047
+  epoch 12  loss 4.7241  (uniform=5.5452)  lr 0.0040
+  epoch 14  loss 4.6592  (uniform=5.5452)  lr 0.0034
+  epoch 16  loss 4.6011  (uniform=5.5452)  lr 0.0029
+  epoch 18  loss 4.5488  (uniform=5.5452)  lr 0.0024
+  epoch 20  loss 4.5044  (uniform=5.5452)  lr 0.0021
+  epoch 22  loss 4.4691  (uniform=5.5452)  lr 0.0017
+  epoch 24  loss 4.4396  (uniform=5.5452)  lr 0.0015
+  epoch 26  loss 4.4149  (uniform=5.5452)  lr 0.0012
+  epoch 28  loss 4.3929  (uniform=5.5452)  lr 0.0011
+  epoch 30  loss 4.3746  (uniform=5.5452)  lr 0.0009
+  epoch 32  loss 4.3594  (uniform=5.5452)  lr 0.0008
+  epoch 34  loss 4.3452  (uniform=5.5452)  lr 0.0006
+  trained in 408.7s
+
+ANN index built over 6,000 item vectors in 0.19s
+  exact scan  0.83 ms/query
+  ANN nprobe=10 1.49 ms/query  (0.6x faster, top-20 agreement 69.1%)
+
+Training second-stage ranker on retrieved candidates
+  ranker trained on 49,187 candidate rows, AUC 0.9994
+
+model                   Recall@20   NDCG@20   MRR@20  coverage  pop-bias  diversity
+popularity baseline        0.0070    0.0025   0.0013     0.004     0.996      0.214
+item-kNN (co-occur)        0.0057    0.0024   0.0015     0.998     0.646      0.741
+two-tower (ANN)            0.0065    0.0022   0.0010     0.995     0.530      0.581
+two-tower (exact)          0.0073    0.0027   0.0015     0.995     0.538      0.580
+two-tower + ranker         0.0115    0.0088   0.0081     0.999     0.559      0.663
+ORACLE (true latent)       0.0127    0.0044   0.0022     0.186     0.508      0.709
+
+Random-guess Recall@20 = 0.0033
+EXIT 0
